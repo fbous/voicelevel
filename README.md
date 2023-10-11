@@ -13,6 +13,8 @@ For the inference only `tensorflow 2` and `numpy` are required.
 To use the helper functions for loading audio files
 and calculating mel-spectrograms and visualization,
 `librosa` and `matplotlib` are required.
+In my environment I have used, but
+most recent versions of these libraries should be compatible.
 
 | Library               | Version |
 | -------               | ------- |
@@ -113,7 +115,7 @@ Estimating voice level boils down to two steps:
 
 ## Models
 
-Different models are provided under `voicelevel/models/<model>/`.
+Different models are provided under `models/<model>/`.
 I had some trouble exporting the original models `Ad` and `Le`
 from the ICASSP paper.
 So for the moment I'm only providing an improved model `Ad2`.
