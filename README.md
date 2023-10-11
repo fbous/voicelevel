@@ -13,8 +13,8 @@ For the inference only `tensorflow 2` and `numpy` are required.
 To use the helper functions for loading audio files
 and calculating mel-spectrograms and visualization,
 `librosa` and `matplotlib` are required.
-In my environment I have used, but
-most recent versions of these libraries should be compatible.
+In my environment I have used the versions from the table below,
+but most recent versions of these libraries should be compatible.
 
 | Library               | Version |
 | -------               | ------- |
@@ -130,7 +130,7 @@ with a few improvements and simplifications:
 
 - Ad2 uses the same power contour `n` for target curves and normalization:
 
-  optimize `E(mel - n) -> n`
+  optimize `Enc(mel - n) -> n`
 
 - The power contour is calculated on the linear scale mel-spectrogram
   based on exactly one frame:
