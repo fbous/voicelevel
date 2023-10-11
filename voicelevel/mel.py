@@ -38,14 +38,17 @@ class MelParams(NamedTuple):
     fft_size: int = 0x800
     fmin: float = 0
     fmax: float = 8000
-    norm: Literal["slaney", "1"] = 1
+    norm: Literal["slaney", 1] = 1
     scale: Scale = Scale.from_db(-120, -20)
 
 
-def generate_mel(audio_file: str | Path, mel_params=MelParams()):
-    import librosa
-
+def load_mel(audio_file: str | Path, mel_params=MelParams()):
     audio = load_audio(audio_file, mel_params.audio_rate)
+    return generate_mel(audio, mel_params=mel_params)
+
+
+def generate_mel(audio: np.ndarray, mel_params=MelParams()):
+    import librosa
 
     stft_args = dict(
         frame_length=int(mel_params.window_size * mel_params.audio_rate),

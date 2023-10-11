@@ -3,8 +3,12 @@ from __future__ import annotations
 
 from enum import Enum
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from voicelevel.utils import expand_dims
+
+if TYPE_CHECKING:
+    import tensorflow as tf
 
 
 def generate_voicelevel(estimator: tf.keras.Model, mel):
